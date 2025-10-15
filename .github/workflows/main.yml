@@ -1,0 +1,22 @@
+name: Docker Test
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # 允许手动运行
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Run Docker commands
+      run: |
+        echo "开始执行Docker命令..."
+        docker --version
+        docker pull nginx:alpine
+        docker images
+        echo "Docker命令执行完成！"
