@@ -1,0 +1,28 @@
+name: Pull and Save OpenJDK 8 as Artifact
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pull-and-save:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Pull OpenJDK 8 image
+      run: |
+        docker pull --platform linux/amd64 openjdk:8-jdk
+        
+    - name: Save image as tar file
+      run: |
+        docker save -o openjdk-8-jdk-linux-amd64.tar openjdk:8-jdk
+        ls -lh openjdk-8-jdk-linux-amd64.tar
+        
+    - name: Upload image as artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: openjdk-8-jdk-linux-amd64
+        path: openjdk-8-jdk-linux-amd64.tar
+        retention-days: 30
